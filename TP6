@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1</title>
+</head>
+
+<body>
+
+<script src="b.js"></script>
+
+</body>
+</html>
+
+
+let div = document.createElement("div");
+
+let p = document.createElement("p");
+
+p.textContent = "Ceci est un paragraphe";
+
+div.appendChild(p);
+
+document.body.appendChild(div);
+
+p.textContent = "Le texte a été modifié";
+
+p.style.backgroundColor = "lightblue";
+p.style.textAlign = "center";
+
+div.addEventListener("click", function () {
+    p.textContent = "Un clic a été détecté";
+});
+
+
+ex2
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="ex2.css">
+</head>
+<body>
+
+    <h2>Ma To-Do List</h2>
+
+    <form id="form">
+        <input type="text" id="taskInput" placeholder="Nouvelle tâche...">
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <script src="ex2.js"></script>
+</body>
+</html>
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    width: 300px;
+    margin: 40px auto;
+}
+
+#form {
+    display: flex;
+    gap: 5px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 6px;
+}
+
+ul {
+    padding: 0;
+    margin-top: 20px;
+}
+
+li {
+    list-style: none;
+    padding: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+let form = document.getElementById("form");
+let input = document.getElementById("taskInput");
+let list = document.getElementById("list");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    let txt = input.value.trim();
+    if (txt === "") return;
+
+    let li = document.createElement("li");
+    let span = document.createElement("span");
+    let btnDone = document.createElement("button");
+    let btnDel = document.createElement("button");
+
+    span.textContent = txt;
+    btnDone.textContent = "✓";
+    btnDel.textContent = "✗";
+
+    li.appendChild(span);
+    li.appendChild(btnDone);
+    li.appendChild(btnDel);
+    list.appendChild(li);
+
+    input.value = "";
+
+    btnDone.addEventListener("click", () => {
+        li.classList.toggle("done");
+    });
+
+    btnDel.addEventListener("click", () => {
+        li.remove();
+    });
+});
